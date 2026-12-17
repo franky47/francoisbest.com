@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "oxfmt": "0.42.0",
-    "turbo": "^2.10.11"
+    "turbo": "^2.11.16"
   },
   "engines": {
     "node": "^26.0.0"

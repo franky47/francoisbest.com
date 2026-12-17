@@ -5,3 +5,7 @@ allowBuilds:
   esbuild: true
 
 autoInstallPeers: false
+
+overrides:
+  '@tailwindcss/typography>postcss-selector-parser': 6.1.6
+  'oxfmt>tinypool': 2.1.2
