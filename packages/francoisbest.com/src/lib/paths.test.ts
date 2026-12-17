@@ -1,14 +1,13 @@
-import { describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { url } from './paths'
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
 
 describe('paths', () => {
   test('url generates correct URLs', () => {
-    const original = process.env.DEPLOYMENT_URL
-    try {
-      process.env.DEPLOYMENT_URL = 'example.com'
-      expect(url('/posts')).toEqual('https://example.com/posts')
-    } finally {
-      process.env.DEPLOYMENT_URL = original
-    }
+    vi.stubEnv('DEPLOYMENT_URL', 'example.com')
+    expect(url('/posts')).toEqual('https://example.com/posts')
   })
 })
