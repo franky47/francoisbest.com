@@ -26,14 +26,3 @@ To learn more about Next.js, take a look at the following resources:
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deployment
-
-[Clever Cloud](https://www.clever-cloud.com) hosts the site, behind Cloudflare.
-Each push to `main` deploys it via the [Deploy workflow](../../.github/workflows/deploy.yml).
-
-The Clever Cloud app holds the runtime config (build hooks, run command, secrets):
-
-```shell
-clever env --app francoisbest.com
-```
