@@ -1,16 +1,13 @@
 import type { MetadataRoute } from 'next'
+import { isProductionDeployment } from 'lib/deployment'
 import { url } from 'lib/paths'
-
-const isPreviewDeployment = process.env.VERCEL_ENV !== 'production'
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
-        ...(isPreviewDeployment
-          ? { disallow: '/' }
-          : { allow: '/' })
+        ...(isProductionDeployment ? { allow: '/' } : { disallow: '/' })
       },
       {
         userAgent: 'CCBot',

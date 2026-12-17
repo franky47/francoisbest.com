@@ -6,7 +6,7 @@ import { IconButton, IconButtonProps } from 'ui/components/buttons/icon-button'
 import { HoverPrefetchLink } from 'ui/components/hover-prefetch-link'
 
 export const Footer: React.FC = () => {
-  const gitSha1 = process.env.VERCEL_GIT_COMMIT_SHA ?? 'local'
+  const gitSha1 = process.env.COMMIT_ID ?? 'local'
   const iconButtonProps: Omit<IconButtonProps, 'icon' | 'aria-label'> = {
     variant: 'ghost',
     className: 'rounded-full'

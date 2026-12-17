@@ -1,7 +1,8 @@
+import { isProductionDeployment } from 'lib/deployment'
 import { NextResponse } from 'next/server'
 
 export async function GET() {
-  if (process.env.VERCEL_ENV !== 'production') {
+  if (!isProductionDeployment) {
     return new NextResponse(null, {
       status: 404,
       statusText: 'Not found'

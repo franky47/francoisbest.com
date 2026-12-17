@@ -10,10 +10,7 @@
       "dependsOn": ["^build"],
       "env": [
         "DEPLOYMENT_URL",
-        "VERCEL_ENV",
-        "VERCEL_GIT_COMMIT_REF",
-        "VERCEL_GIT_COMMIT_SHA",
-        "VERCEL_URL",
+        "COMMIT_ID",
         "GITHUB_TOKEN",
         "SPOTIFY_CLIENT_ID",
         "SPOTIFY_CLIENT_SECRET"

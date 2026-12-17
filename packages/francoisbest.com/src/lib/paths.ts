@@ -21,7 +21,7 @@ export function resolve(importMetaUrl: string, ...paths: string[]) {
 }
 
 export function url(routePath: string) {
-  const base = process.env.DEPLOYMENT_URL ?? process.env.VERCEL_URL
+  const base = process.env.DEPLOYMENT_URL
   if (base) {
     return `https://${base}${routePath}`
   }
@@ -30,10 +30,10 @@ export function url(routePath: string) {
 
 export function gitHubUrl(
   filePath: string,
-  branch = process.env.VERCEL_GIT_COMMIT_REF ?? 'next'
+  ref = process.env.COMMIT_ID ?? 'next'
 ) {
   return filePath.replace(
     repoRoot,
-    `https://github.com/franky47/francoisbest.com/blob/${branch}`
+    `https://github.com/franky47/francoisbest.com/blob/${ref}`
   )
 }
