@@ -18,10 +18,10 @@
   },
   "devDependencies": {
     "oxfmt": "0.42.0",
-    "turbo": "^2.10.11"
+    "turbo": "^2.11.16"
   },
   "engines": {
-    "node": "^24.0.0"
+    "node": "^26.0.0"
   },
   "packageManager": "pnpm@12.9.1"
 }
