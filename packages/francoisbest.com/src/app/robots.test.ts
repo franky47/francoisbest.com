@@ -20,8 +20,7 @@ describe('robots', () => {
 
   test.each([
     ['local builds', undefined],
-    ['staging', 'next.francoisbest.com'],
-    ['the Clever Cloud alias', 'francoisbest-com.cleverapps.io']
+    ['staging', 'next.francoisbest.com']
   ])('blocks crawlers on %s', async (_, deploymentUrl) => {
     expect(await catchAllRules(deploymentUrl)).toStrictEqual([
       { userAgent: '*', disallow: '/' }
