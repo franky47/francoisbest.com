@@ -39,10 +39,10 @@ jobs:
           CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
         shell: bash
         run: |
-          curl --fail-with-body --silent --show-error \
+          curl --fail-with-body --silent --show-error --max-time 120 \
             --request POST \
             --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             --header 'Content-Type: application/json' \
             --data '{"hosts":["francoisbest.com"]}' \
             "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
-            | jq --exit-status '.success'
+            | jq --exit-status '.errors, .success'
